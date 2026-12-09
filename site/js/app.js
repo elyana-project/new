@@ -25,8 +25,8 @@
    Если enabled: false — форма работает как заявка (без оплаты).
    --------------------------------------------------------- */
 const ROBOKASSA_CONFIG = {
-  enabled: false,                 // true — после активации магазина в Robokassa
-  merchantLogin: '',              // MerchantLogin — идентификатор магазина
+  enabled: true,                  // оплата включается сама, когда в robokassa/config.php вписаны пароли
+  merchantLogin: 'bereg_novikov', // MerchantLogin — идентификатор магазина (справочно, берётся из config.php)
   isTest: 1,                      // 1 — тестовый режим, 0 — боевой
   culture: 'ru',
   paymentUrl: 'https://auth.robokassa.ru/Merchant/Index.aspx',
@@ -336,6 +336,7 @@ function initCheckout() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ tariff: data.tariff, name: data.name, email: data.email, phone: data.phone })
       });
+      if (res.status === 503) { submit.disabled = false; return showRequestDone(data, t); } // пароли ещё не вписаны — режим заявки
       if (!res.ok) throw new Error('HTTP ' + res.status);
       const json = await res.json(); // { action, fields: { MerchantLogin, OutSum, InvId, Description, SignatureValue, Receipt, Email, IsTest, Culture, Shp_... } }
       redirectToRobokassa(json.action || ROBOKASSA_CONFIG.paymentUrl, json.fields);
