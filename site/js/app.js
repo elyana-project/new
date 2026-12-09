@@ -67,6 +67,9 @@ const DOCS = {
   consent: { title: 'Согласие на обработку персональных данных',
              url:   'https://docs.google.com/document/d/1tQdhmeNBn9vGX8emIhT-uw52RBJp4PK8FRXkQTJHB90/edit?usp=sharing',
              embed: 'https://docs.google.com/document/d/1tQdhmeNBn9vGX8emIhT-uw52RBJp4PK8FRXkQTJHB90/preview' },
+  cookies: { title: 'Политика использования файлов cookie',
+             url:   'https://docs.google.com/document/d/1e_zGlH1EHZA1O7AYwEMJFlIZC3--1ejGg7fF5Fvpftc/edit?usp=sharing',
+             embed: 'https://docs.google.com/document/d/1e_zGlH1EHZA1O7AYwEMJFlIZC3--1ejGg7fF5Fvpftc/preview' },
   refund:  { title: 'Условия оказания услуг и возврата средств', url: 'docs/refund.html', embed: 'docs/refund.html' }
 };
 
@@ -263,7 +266,7 @@ function initDocs() {
     openLink.href = d.url;
     $$('[data-tab]', modal).forEach((t) => t.setAttribute('aria-selected', String(t.dataset.tab === key)));
     const sel = $(`[data-tab="${key}"]`, modal);
-    if (sel) sel.scrollIntoView({ block: 'nearest', inline: 'center' });
+    if (sel) requestAnimationFrame(() => sel.scrollIntoView({ block: 'nearest', inline: 'center' }));
   };
   document.addEventListener('click', (e) => {
     const a = e.target.closest('a[data-doc]');
