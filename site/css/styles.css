@@ -459,3 +459,10 @@ body.no-scroll{overflow:hidden}
 @media (max-width:600px){
   .cookie{left:12px;right:12px;bottom:12px;max-width:none;flex-direction:column;align-items:stretch;gap:14px;padding:16px}
 }
+@media (max-width:600px){
+  .doctabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-right:56px}
+  .doctabs::-webkit-scrollbar{display:none}
+  .doctabs button[role=tab]{flex:none;white-space:nowrap}
+  .doctabs{position:static}
+  .doctabs .modal__close{position:absolute;top:0;right:0;transform:none;width:52px;height:57px;background:linear-gradient(90deg,rgba(24,22,20,0),var(--bg-2) 35%);z-index:1}
+}
