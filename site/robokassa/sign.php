@@ -8,6 +8,7 @@
    ========================================================= */
 header('Content-Type: application/json; charset=utf-8');
 $cfg = require __DIR__ . '/config.php';
+if (!empty($cfg['is_test'])) { $cfg['password1'] = $cfg['test_password1']; $cfg['password2'] = $cfg['test_password2']; }
 
 function fail($code, $msg) { http_response_code($code); echo json_encode(['error' => $msg], JSON_UNESCAPED_UNICODE); exit; }
 

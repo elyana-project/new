@@ -6,6 +6,7 @@
    Ответ при успехе: OK{InvId}
    ========================================================= */
 $cfg = require __DIR__ . '/config.php';
+if (!empty($cfg['is_test'])) { $cfg['password1'] = $cfg['test_password1']; $cfg['password2'] = $cfg['test_password2']; }
 $r = $_POST ?: $_GET;
 
 $outSum = $r['OutSum'] ?? '';
