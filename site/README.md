@@ -22,7 +22,7 @@ img/amulet.jpg        — заменить на оригинальное фот�
 Проверьте сроки доступа (6 / 12 мес.) и СНО в `robokassa/config.php`.
 
 ## Включение оплаты
-1. ЛК Robokassa: Result URL `https://ДОМЕН/robokassa/result.php` (POST), Success URL `https://ДОМЕН/success.html`, Fail URL `https://ДОМЕН/fail.html`, хеш MD5.
+1. ЛК Robokassa: Result URL `https://novikovsila.ru/robokassa/result.php` (POST), Success URL `https://novikovsila.ru/success.html`, Fail URL `https://novikovsila.ru/fail.html`, хеш MD5.
 2. `robokassa/config.php`: merchant_login, password1, password2, is_test.
 3. `js/app.js` → `ROBOKASSA_CONFIG.enabled = true`, `merchantLogin`.
 4. Протестируйте с `is_test = 1`, затем переключите на `0`.
