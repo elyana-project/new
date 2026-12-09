@@ -150,13 +150,17 @@ document.addEventListener('DOMContentLoaded', () => {
   initReveal();
   initDocs();
   initCheckout();
+  initAmulet();
 });
 
 /* --- шапка и мобильное меню --- */
 function initHeader() {
   const header = $('.header'), burger = $('#burger'), nav = $('#nav');
-  const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 20);
-  onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
+  // Фон шапки после начала прокрутки: наблюдаем за «маячком» вверху страницы, без scroll-listener
+  const probe = document.createElement('div');
+  probe.style.cssText = 'position:absolute;top:0;left:0;width:1px;height:24px;pointer-events:none';
+  document.body.prepend(probe);
+  new IntersectionObserver(([en]) => header.classList.toggle('is-scrolled', !en.isIntersecting)).observe(probe);
   const close = () => { nav.classList.remove('is-open'); burger.setAttribute('aria-expanded', 'false'); };
   burger.addEventListener('click', () => {
     const open = !nav.classList.contains('is-open');
@@ -203,7 +207,8 @@ function renderProgram() {
     if (mod) { toggle(mod, true); setTimeout(() => mod.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50); }
   };
   $$('a[href^="#module-"]').forEach((a) => a.addEventListener('click', (e) => {
-    e.preventDefault(); history.replaceState(null, '', a.hash); openFromHash(a.hash);
+    const hash = a.getAttribute('href'); // у SVG-ссылок амулета нет свойства .hash
+    e.preventDefault(); history.replaceState(null, '', hash); openFromHash(hash);
   }));
   openFromHash(location.hash);
 }
@@ -347,4 +352,17 @@ function redirectToRobokassa(action, fields) {
   });
   document.body.appendChild(f);
   f.submit();
+}
+
+/* --- амулет: подпись грани при наведении / фокусе --- */
+function initAmulet() {
+  const num = $('#amulet-num'), name = $('#amulet-name');
+  if (!num) return;
+  const def = [num.textContent, name.textContent];
+  $$('.amulet__facet').forEach((f) => {
+    const on = () => { num.textContent = f.dataset.num; name.textContent = f.dataset.name; };
+    const off = () => { [num.textContent, name.textContent] = def; };
+    f.addEventListener('mouseenter', on); f.addEventListener('focus', on);
+    f.addEventListener('mouseleave', off); f.addEventListener('blur', off);
+  });
 }
