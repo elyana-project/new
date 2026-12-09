@@ -466,3 +466,8 @@ body.no-scroll{overflow:hidden}
   .doctabs{position:static}
   .doctabs .modal__close{position:absolute;top:0;right:0;transform:none;width:52px;height:57px;background:linear-gradient(90deg,rgba(24,22,20,0),var(--bg-2) 35%);z-index:1}
 }
+
+/* v4: заголовок обложки и «Куда ты идёшь?» в одну строку */
+.hero__title{font-size:clamp(40px,5.2vw,76px);line-height:1.05;white-space:nowrap}
+.hero__title em{display:inline}
+.question__quote{font-size:clamp(30px,4vw,50px);line-height:1.1;white-space:nowrap;margin:4px 0 48px}
