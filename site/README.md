@@ -6,7 +6,7 @@
 index.html            — одностраничник
 css/styles.css        — стили (+ стили страниц документов)
 js/app.js             — программа (49 уроков), модалки, ROBOKASSA_CONFIG, TARIFFS
-docs/privacy.html     — политика обработки ПДн
+(политика конфиденциальности — Google Документ, см. DOCS.privacy в js/app.js)
 docs/refund.html      — условия оказания услуг и возврата
 success.html/fail.html— страницы Success URL / Fail URL Robokassa
 robokassa/config.php  — пароли №1/№2, цены, СНО (только на сервере)
@@ -15,7 +15,7 @@ robokassa/result.php  — Result URL (проверка оплаты, ответ 
 img/amulet.jpg        — заменить на оригинальное фото в высоком разрешении
 ```
 
-Оферта — Google Документ (ссылка в `index.html`, `docs/refund.html` и `DOCS.oferta` в `js/app.js`).
+Оферта и политика конфиденциальности — Google Документы (ссылки в `index.html`, `docs/refund.html` и `DOCS` в `js/app.js`).
 
 ## Перед модерацией
 Найдите и заполните все `[ЗАПОЛНИТЬ…]` (ОГРН, юр. адрес, телефон, мессенджер, лицензия — или удалите строку, стоимость сессии в условиях возврата).
