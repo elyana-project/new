@@ -1,0 +1,5 @@
+# Закрываем конфиг и журналы от прямого доступа
+<FilesMatch "^(config\.php)$">
+  Require all denied
+</FilesMatch>
+RedirectMatch 403 ^/robokassa/data/
