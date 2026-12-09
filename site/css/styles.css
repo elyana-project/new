@@ -448,3 +448,14 @@ body.no-scroll{overflow:hidden}
   .manifest__grid{grid-template-columns:1fr;gap:40px}
   .manifest__photo{max-width:420px}
 }
+
+/* cookie */
+.cookie{position:fixed;left:24px;bottom:24px;z-index:90;max-width:520px;display:flex;align-items:center;gap:20px;padding:18px 20px;background:rgba(24,22,20,.96);border:1px solid var(--line-2);box-shadow:0 20px 50px -20px rgba(0,0,0,.8);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transform:translateY(20px);opacity:0;transition:opacity .4s var(--ease),transform .4s var(--ease)}
+.cookie.is-shown{transform:none;opacity:1}
+.cookie[hidden]{display:none}
+.cookie p{margin:0;font-size:13px;line-height:1.55;color:var(--muted)}
+.cookie a{color:var(--accent-2);text-underline-offset:3px}
+.cookie .btn{flex:none}
+@media (max-width:600px){
+  .cookie{left:12px;right:12px;bottom:12px;max-width:none;flex-direction:column;align-items:stretch;gap:14px;padding:16px}
+}

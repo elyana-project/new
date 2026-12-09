@@ -154,6 +154,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initDocs();
   initCheckout();
   initAmulet();
+  initCookie();
 });
 
 /* --- шапка и мобильное меню --- */
@@ -367,5 +368,21 @@ function initAmulet() {
     const off = () => { [num.textContent, name.textContent] = def; };
     f.addEventListener('mouseenter', on); f.addEventListener('focus', on);
     f.addEventListener('mouseleave', off); f.addEventListener('blur', off);
+  });
+}
+
+/* --- уведомление о cookie: показываем, пока посетитель не нажал «Принять» --- */
+function initCookie() {
+  const box = $('#cookie'), KEY = 'cookie-consent-v1';
+  if (!box) return;
+  let saved = null;
+  try { saved = localStorage.getItem(KEY); } catch (e) { /* приватный режим */ }
+  if (saved) return;
+  box.hidden = false;
+  requestAnimationFrame(() => requestAnimationFrame(() => box.classList.add('is-shown')));
+  $('#cookie-accept').addEventListener('click', () => {
+    try { localStorage.setItem(KEY, new Date().toISOString()); } catch (e) { /* ничего */ }
+    box.classList.remove('is-shown');
+    setTimeout(() => { box.hidden = true; }, 400);
   });
 }
