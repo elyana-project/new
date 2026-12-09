@@ -53,7 +53,7 @@ const TARIFFS = {
   mentor:       { name: 'Тариф «Наставничество / Сила»', price: 40000, desc: 'Вся программа + персональное сопровождение и стратегические сессии с Александром Новиковым.' }
 };
 
-/* Документы для модального окна. Оферта и политика — Google Документы. */
+/* Документы для модального окна. Оферта, политика и согласие на обработку ПДн — Google Документы. */
 const DOCS = {
   oferta:  { title: 'Публичная оферта',
              url:   'https://docs.google.com/document/d/126ng_xgXsE_Ug_Ks-FXcE_jLNoUUeV_bEktUTToL73s/edit?usp=sharing',
@@ -61,6 +61,9 @@ const DOCS = {
   privacy: { title: 'Политика конфиденциальности',
              url:   'https://docs.google.com/document/d/1IaOxXCpGw4P7NkC4-t0zf8M5ogblBtZ5G6V0B5AbC_Q/edit?usp=sharing',
              embed: 'https://docs.google.com/document/d/1IaOxXCpGw4P7NkC4-t0zf8M5ogblBtZ5G6V0B5AbC_Q/preview' },
+  consent: { title: 'Согласие на обработку персональных данных',
+             url:   'https://docs.google.com/document/d/1tQdhmeNBn9vGX8emIhT-uw52RBJp4PK8FRXkQTJHB90/edit?usp=sharing',
+             embed: 'https://docs.google.com/document/d/1tQdhmeNBn9vGX8emIhT-uw52RBJp4PK8FRXkQTJHB90/preview' },
   refund:  { title: 'Условия оказания услуг и возврата средств', url: 'docs/refund.html', embed: 'docs/refund.html' }
 };
 
